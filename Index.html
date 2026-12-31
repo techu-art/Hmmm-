@@ -1,0 +1,676 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Surprise ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #170711;
+  color: white;
+  font-family: Georgia, serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  padding: 35px 20px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at top, #682342 0%, #351326 45%, #170711 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.screen.active {
+  display: flex;
+  animation: appear .7s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+  color: #ffb2d0;
+  text-shadow: 0 0 15px #ff4f91;
+  font-size: clamp(30px, 8vw, 48px);
+  margin: 12px 0;
+}
+
+h2 {
+  color: #ffd1e4;
+}
+
+p {
+  max-width: 450px;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+button {
+  border: 1px solid #ffb2d0;
+  border-radius: 40px;
+  padding: 15px 25px;
+  margin: 12px;
+  color: white;
+  background: linear-gradient(45deg,#e72c73,#ff8bb8);
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 20px #ff4b91;
+}
+
+button:active {
+  transform: scale(.94);
+}
+
+.emoji {
+  font-size: 65px;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-13px); }
+}
+
+.muted {
+  color: #eeb6cb;
+  font-size: 13px;
+}
+
+/* MINI GAME */
+
+.game-area {
+  width: 100%;
+  max-width: 390px;
+  height: 320px;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #ff9fc5;
+  border-radius: 22px;
+  background: linear-gradient(135deg,#42142d,#200b1a);
+  box-shadow: 0 0 20px #e94a89;
+  margin: 15px auto;
+}
+
+#target {
+  position: absolute;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 42px;
+  line-height: 1;
+  width: 55px;
+  height: 55px;
+  cursor: pointer;
+}
+
+#score {
+  color: #ffb2d0;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+#continueBtn {
+  display: none;
+}
+
+/* GIFT BOX */
+
+.gift {
+  font-size: 105px;
+  animation: giftFloat 2s infinite;
+}
+
+@keyframes giftFloat {
+  50% { transform: translateY(-12px) rotate(4deg); }
+}
+
+/* FINAL SCREEN */
+
+.final-screen {
+  background:
+    radial-gradient(circle at center,#78264a,#351126 60%,#140610);
+}
+
+.year {
+  font-family: Georgia, serif;
+  font-size: clamp(90px, 23vw, 145px);
+  line-height: 1.1;
+  font-weight: bold;
+  background: linear-gradient(
+    180deg,#fff8d0,#ffc0d7,#e8a0ff
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 15px #ff63a6);
+  animation: yearGlow 2s infinite alternate;
+}
+
+@keyframes yearGlow {
+  to { filter: drop-shadow(0 0 35px #ff5caa); }
+}
+
+.subtitle {
+  letter-spacing: 4px;
+  font-size: 13px;
+  color: #ffe0eb;
+}
+
+.gift-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 25px 18px;
+  margin: 20px auto;
+  border-radius: 25px;
+  background: rgba(255, 145, 188, .12);
+  border: 1px solid #ff9fc4;
+  box-shadow: 0 0 30px rgba(255,80,150,.3);
+}
+
+.decorations {
+  font-size: 48px;
+  line-height: 1.8;
+}
+
+.letter {
+  background: #fff0f5;
+  color: #85294d;
+  border-radius: 20px;
+  padding: 23px;
+  line-height: 1.8;
+  text-align: left;
+  max-width: 420px;
+  width: 100%;
+  margin: 15px auto;
+}
+
+.letter h2 {
+  color: #b72c63;
+  text-align: center;
+}
+
+/* PHOTOS */
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 450px;
+}
+
+.gallery img {
+  width: 125px;
+  height: 145px;
+  border: 3px solid #ff9fc5;
+  border-radius: 13px;
+  object-fit: cover;
+}
+
+/* FLOATING ANIMATIONS */
+
+.float-item {
+  position: fixed;
+  top: -55px;
+  z-index: 20;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(450deg);
+    opacity: 0;
+  }
+}
+
+.firework {
+  position: fixed;
+  z-index: 15;
+  pointer-events: none;
+  font-size: 30px;
+  animation: burst 1.5s ease-out forwards;
+}
+
+@keyframes burst {
+  0% { transform: scale(.2); opacity: 0; }
+  40% { transform: scale(1.6); opacity: 1; }
+  100% { transform: scale(.5); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 : INTRO -->
+
+<section class="screen active" id="s1">
+
+  <div class="emoji">💌</div>
+
+  <p class="subtitle">A LITTLE MESSAGE FOR SOMEONE SPECIAL</p>
+
+  <h1>Hey Beautiful...</h1>
+
+  <p>
+    I have something to tell you...
+    But it's not an ordinary message.
+    <br><br>
+    Someone has prepared a little surprise
+    just for you. ❤️
+  </p>
+
+  <button onclick="goTo(2)">
+    Discover The Secret 💗
+  </button>
+
+  <p class="muted">A little surprise is waiting...</p>
+
+</section>
+
+
+<!-- SCREEN 2 : SUSPENSE -->
+
+<section class="screen" id="s2">
+
+  <div class="emoji">🎁</div>
+
+  <h1>Wait... Wait...</h1>
+
+  <p>
+    You thought this was going to be
+    just another New Year wish?
+    <br><br>
+    Well... you're wrong! 😏
+    <br><br>
+    But first, I have a tiny challenge
+    for you.
+  </p>
+
+  <button onclick="goTo(3)">
+    I'm Ready! 👀
+  </button>
+
+</section>
+
+
+<!-- SCREEN 3 : GAME -->
+
+<section class="screen" id="s3">
+
+  <div class="emoji">💗</div>
+
+  <h1>Catch My Hearts!</h1>
+
+  <p>
+    Collect 5 hearts to unlock your
+    special New Year surprise. 🥹
+  </p>
+
+  <div id="score">0 / 5 Hearts</div>
+
+  <div class="game-area" id="gameArea">
+
+    <button id="target" onclick="catchHeart()">
+      💗
+    </button>
+
+  </div>
+
+  <p class="muted">
+    Tap the moving heart to collect it!
+  </p>
+
+  <button id="continueBtn" onclick="goTo(4)">
+    Continue to Next Step ❤️
+  </button>
+
+</section>
+
+
+<!-- SCREEN 4 : GIFT UNLOCK -->
+
+<section class="screen" id="s4">
+
+  <div class="emoji">🥹</div>
+
+  <h1>You Did It!</h1>
+
+  <p>
+    All 5 hearts collected!
+    <br><br>
+    You really made it to the end.
+    But now...
+    <br>
+    Your surprise is finally ready.
+  </p>
+
+  <div class="gift">🎁</div>
+
+  <h2>Something Special Inside...</h2>
+
+  <button onclick="goTo(5)">
+    Open My Surprise 💝
+  </button>
+
+  <p class="muted">Made with lots of love ❤️</p>
+
+</section>
+
+
+<!-- SCREEN 5 : GRAND CELEBRATION -->
+
+<section class="screen final-screen" id="s5">
+
+  <p class="subtitle">
+    A BRAND NEW YEAR • A BRAND NEW CHAPTER
+  </p>
+
+  <div class="emoji">✨💗✨</div>
+
+  <div class="year">2027</div>
+
+  <h1>HAPPY NEW YEAR</h1>
+
+  <h2>MY LOVE ❤️</h2>
+
+  <p>
+    365 new days...
+    365 new chances to smile...
+    And countless reasons to love life.
+  </p>
+
+  <div class="decorations">
+    🌹 💐 🍫 🎁 🧸
+  </div>
+
+  <div class="gift-card">
+
+    <h2>🎀 A Little Gift For You 🎀</h2>
+
+    <p>
+      A bouquet full of love,
+      chocolates full of sweetness,
+      and a heart that wishes
+      nothing but happiness for you.
+    </p>
+
+    <div class="decorations">
+      💐🍫💝🍫💐
+    </div>
+
+    <button onclick="openLetter()">
+      Read My Special Letter 💌
+    </button>
+
+  </div>
+
+  <!-- LOVE LETTER -->
+
+  <div class="letter" id="loveLetter" style="display:none">
+
+    <h2>To My Favourite Person ❤️</h2>
+
+    My Dearest [GIRLFRIEND NAME],<br><br>
+
+    As we welcome another beautiful year,
+    I just want you to know how special
+    you are to me.
+
+    You bring a kind of happiness into
+    my life that words cannot fully explain.
+
+    Your smile, your little talks,
+    your presence and even our smallest
+    moments mean so much to me.
+
+    I hope this year brings you endless
+    happiness, success, peace and all
+    the beautiful things you deserve.
+
+    I don't know what 2027 has planned
+    for us, but I hope it gives us
+    countless beautiful memories together.
+
+    <br><br>
+
+    Keep smiling, keep shining,
+    and never forget how special you are.
+
+    <br><br>
+
+    With all my love,<br>
+    [YOUR NAME] ❤️
+
+  </div>
+
+  <!-- MEMORY SECTION -->
+
+  <h1 style="font-size:30px;margin-top:35px">
+    Our Little Memories 📸
+  </h1>
+
+  <p>
+    Some moments deserve to stay forever.
+  </p>
+
+  <div class="gallery">
+
+    <img src="memory1.jpg" alt="Memory 1">
+
+    <img src="memory2.jpg" alt="Memory 2">
+
+    <img src="memory3.jpg" alt="Memory 3">
+
+  </div>
+
+  <div class="decorations" style="margin-top:30px">
+    🌹🌷💐🌹
+  </div>
+
+  <h2>Here's To Us In 2027! 🥹</h2>
+
+  <p>
+    May your year be as beautiful
+    as your smile.
+    <br>
+    Love you! ❤️
+  </p>
+
+  <div class="decorations">
+    🍫🎁🧸💗✨
+  </div>
+
+  <h2>Forever Special. Forever You. ❤️</h2>
+
+</section>
+
+
+<script>
+
+// CHANGE SCREEN
+
+function goTo(number) {
+
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+  });
+
+  document.getElementById('s' + number).classList.add('active');
+
+  if(number === 3) {
+    moveTarget();
+  }
+
+  if(number === 5) {
+    startCelebration();
+  }
+
+  window.scrollTo(0,0);
+}
+
+
+// HEART GAME
+
+let score = 0;
+
+function moveTarget() {
+
+  const area = document.getElementById('gameArea');
+  const target = document.getElementById('target');
+
+  const maxX = area.clientWidth - 60;
+  const maxY = area.clientHeight - 60;
+
+  target.style.left = Math.random() * maxX + 'px';
+  target.style.top = Math.random() * maxY + 'px';
+
+}
+
+function catchHeart() {
+
+  if(score >= 5) return;
+
+  score++;
+
+  document.getElementById('score').innerText =
+    score + ' / 5 Hearts';
+
+  if(score === 5) {
+
+    document.getElementById('target').style.display = 'none';
+
+    document.getElementById('gameArea').innerHTML = `
+      <div style="
+        padding:65px 10px;
+        font-size:24px;
+        color:#ffb2d0;
+      ">
+        🎉 YOU DID IT! 🎉
+        <br><br>
+        💗💗💗💗💗
+        <br><br>
+        Your surprise is waiting!
+      </div>
+    `;
+
+    document.getElementById('continueBtn').style.display =
+      'inline-block';
+
+  } else {
+
+    moveTarget();
+
+  }
+
+}
+
+
+// LOVE LETTER
+
+function openLetter() {
+
+  document.getElementById('loveLetter').style.display = 'block';
+
+  document.getElementById('loveLetter').scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+
+}
+
+
+// CELEBRATION
+
+let celebrationStarted = false;
+let celebrationInterval = null;
+
+function startCelebration() {
+
+  if(celebrationStarted) return;
+
+  celebrationStarted = true;
+
+  const items = [
+    '❤️','💗','💕','💖','🌹',
+    '🌷','🍫','💐','🎁','🧸','✨'
+  ];
+
+  function dropItem() {
+
+    const item = document.createElement('div');
+
+    item.className = 'float-item';
+
+    item.innerText =
+      items[Math.floor(Math.random() * items.length)];
+
+    item.style.left = Math.random() * 100 + 'vw';
+
+    item.style.fontSize =
+      (20 + Math.random() * 30) + 'px';
+
+    item.style.animationDuration =
+      (3 + Math.random() * 4) + 's';
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 7500);
+
+  }
+
+  // Initial burst of decorations
+
+  for(let i = 0; i < 35; i++) {
+    setTimeout(dropItem, i * 120);
+  }
+
+  // Continuous falling decorations
+
+  celebrationInterval = setInterval(dropItem, 450);
+
+  // Firework effects
+
+  setInterval(() => {
+
+    const firework = document.createElement('div');
+
+    firework.className = 'firework';
+
+    firework.innerText = '🎆✨';
+
+    firework.style.left = Math.random() * 85 + 'vw';
+
+    firework.style.top = (10 + Math.random() * 55) + 'vh';
+
+    document.body.appendChild(firework);
+
+    setTimeout(() => firework.remove(), 1600);
+
+  }, 1400);
+
+}
+
+</script>
+
+</body>
+</html>
